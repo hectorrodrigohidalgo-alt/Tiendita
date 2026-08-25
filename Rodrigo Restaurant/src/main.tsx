@@ -6,12 +6,16 @@ import './index.css'
 import { queryClient } from './lib/query-client.ts'
 import { RouterProvider } from 'react-router-dom'
 import { router } from './app/routes/routes.tsx'
+import { useSubscription } from './shared/store/auth.store.ts'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router}/>
-      <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProvider>
-  </StrictMode>,
-)
+useSubscription.getState().init().catch((e)=>console.error("auth error",e)).finally(()=>{
+
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router}/>
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
+    </StrictMode>,
+  )
+})

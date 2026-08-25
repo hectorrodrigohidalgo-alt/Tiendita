@@ -2,6 +2,7 @@ import { createBrowserRouter} from "react-router-dom";
 import { LoginPage } from "../../features/login/pages/LoginPage";
 import { VisorMesasPages } from "../../features/visorMesas/pages/VisorMesasPages";
 import { PublicRoute } from "./PublicRoute";
+import { ProtectedLayout } from "./ProtectedLayout";
 
 export const router = 
     createBrowserRouter([
@@ -17,6 +18,13 @@ export const router =
         },
         {
             path: "/",
-            element:<VisorMesasPages/>
-        }
+            element:<ProtectedLayout/>,
+            children:[
+                {
+                    index:true,
+                    element: <VisorMesasPages/>
+                },
+            ]
+        
+        },
     ])
