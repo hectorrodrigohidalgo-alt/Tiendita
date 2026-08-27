@@ -26,7 +26,3 @@ dist-ssr
 *.sln
 *.sw?
 
-#variables de entorno
-.env
-.env.*
-!.env.example

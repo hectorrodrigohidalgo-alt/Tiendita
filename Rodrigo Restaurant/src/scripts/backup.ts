@@ -15,6 +15,18 @@ if (!DB_URL) {
 }
 
 const backupDir = path.resolve(process.cwd(), "src/backups")
+const pgDump17WindowsPath = path.join(
+  process.env.ProgramFiles ?? "C:\\Program Files",
+  "PostgreSQL",
+  "17",
+  "bin",
+  "pg_dump.exe",
+)
+const pgDumpExecutable =
+  process.env.PG_DUMP_PATH ??
+  (process.platform === "win32" && fs.existsSync(pgDump17WindowsPath)
+    ? pgDump17WindowsPath
+    : "pg_dump")
 
 if (!fs.existsSync(backupDir)) {
   fs.mkdirSync(backupDir, { recursive: true })
@@ -36,7 +48,7 @@ const pgDumpArgs = [
 ]
 
 execFile(
-  "pg_dump",
+  pgDumpExecutable,
   pgDumpArgs,
   { encoding: "utf8", windowsHide: true },
   (err, _stdout, stderr) => {
